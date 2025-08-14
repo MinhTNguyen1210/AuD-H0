@@ -13,6 +13,12 @@ public class RecursiveFibonacciCalculator implements FibonacciCalculator {
 
     @Override
     public int get(int n) {
-        return crash(); //TODO H5 - remove if implemented
+        if (n <= 0) {
+            throw new IllegalArgumentException("Input must be greater than 0");
+        }
+        if (n == 1 || n == 2) {
+            return 1;
+        }
+        return get(n - 1) + get(n - 2);
     }
 }
